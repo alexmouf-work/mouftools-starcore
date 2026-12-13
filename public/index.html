@@ -247,7 +247,7 @@ html.lock { overflow: hidden; overscroll-behavior: none; }
     <button role="tab" id="tab-journey" aria-controls="journey" aria-selected="true" data-view="journey">Overview</button>
     <button role="tab" id="tab-updates" aria-controls="updates" aria-selected="false" data-view="updates">Updates</button>
   </div>
-  <a class="btn primary" href="#download">Download for Fabric</a>
+  <a class="btn primary" href="#download">Beta release coming soon!</a>
 </nav>
 
 <main id="journey" role="tabpanel" aria-labelledby="tab-journey">
@@ -256,7 +256,7 @@ html.lock { overflow: hidden; overscroll-behavior: none; }
   <div class="panel hero" id="s-earth"><div class="wrap"><div class="copy">
     <h1 class="logo">Starcore</h1>
     <p class="lede">The most ambitious space mod ever built. Build a custom starship and explore millions of unique worlds.</p>
-    <div class="ctas"><button class="btn primary play" id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Start the journey</button><a class="btn" href="#download">Download for Fabric</a></div>
+    <div class="ctas"><button class="btn primary play" id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Start the journey</button><a class="btn" href="#download">Beta release coming soon!</a></div>
   </div></div></div>
   <div class="panel" id="e-dive" style="min-height:150svh"></div>
 </section>
@@ -307,7 +307,7 @@ html.lock { overflow: hidden; overscroll-behavior: none; }
   <div class="panel tall" style="min-height:170svh"><div class="sticky"><div class="wrap" style="justify-content:center"><div class="copy end" id="download">
     <h1 class="logo">Starcore</h1>
     <h2 class="tagline">What will you discover?</h2>
-    <div class="ctas" style="justify-content:center"><a class="btn primary" href="#download">Download for Fabric</a><button class="btn" id="replay" type="button">Watch again</button></div>
+    <div class="ctas" style="justify-content:center"><a class="btn primary" href="#download">Beta release coming soon!</a><button class="btn" id="replay" type="button">Watch again</button></div>
     <p class="legal"><a href="https://mouftools.com/privacy#starcore">Privacy</a> &middot; <a href="https://mouftools.com/terms#starcore">Terms</a><br>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
   </div></div></div></div>
 </section>
@@ -690,6 +690,13 @@ function planet(key) {
       mesh.scale.setScalar(m.half); mesh.position.set(...m.pos);
       const r = m.rot; mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().set(r[0][0], r[0][1], r[0][2], 0, r[1][0], r[1][1], r[1][2], 0, r[2][0], r[2][1], r[2][2], 0, 0, 0, 0, 1));
       mesh.userData.spin = (Math.random() - .5) * .5; body.add(mesh); pick.push(mesh);
+      // CubePlanetLook.cluster: a black-hole member is a black face in a hard rim of the cluster glow's colour (a back-faced shell a
+      // little larger than the cube, so only its silhouette shows), and every member sits in a soft glow of that colour
+      if (d.holes && d.holes.includes(i)) mesh.add(new THREE.Mesh(new THREE.BoxGeometry(2.16, 2.16, 2.16), new THREE.MeshBasicMaterial({ color: d.shell || "#fff", side: THREE.BackSide })));
+      if (d.shell) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: new THREE.Color(d.shell), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .6 }));
+        sp.scale.setScalar(m.half * 5.2); sp.position.set(...m.pos); sp.userData.spin = 0; body.add(sp);
+      }
     });
     body.scale.setScalar(2.3);
   } else { const mesh = new THREE.Mesh(netGeo(d.stem), PMAT); body.add(mesh); pick.push(mesh); }
@@ -1420,7 +1427,7 @@ function blackHole(rad) {
 function buildSystem() {
   const sec = $("system"), secA = $("earth");
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 4000), camA = new THREE.PerspectiveCamera(40, 1, .1, 4000);
-  // the page's system sky, drawn here so Hawking's Terminus bends it: radial-gradient(ellipse 70% 60% at 72% 38%, #12215f, transparent 70%), #05060f
+  // the page's system sky, drawn into the scene: radial-gradient(ellipse 70% 60% at 72% 38%, #12215f, transparent 70%), #05060f
   scene.background = radialSky("#05060f", .72, .38, .7, .6, [[0, "#12215f"], [.7, "rgba(18,33,95,0)"]]);
   scene.add(new THREE.AmbientLight(0x6f86c9, .42));
   const sunLight = new THREE.PointLight(0xfff1dc, 1.35, 0); scene.add(sunLight);
@@ -1436,7 +1443,7 @@ function buildSystem() {
     end: { key: "end", pos: [-8, 0, -38], s: .9, name: "The End" },
     stellate: { key: "stellate", pos: [46, 0, -30], s: 1.4, name: "The Stellate Cluster" },
     hesperos: { key: "hesperos", pos: [-60, 0, 34], s: 2.4, name: "Hesperos" },
-    terminus: { key: null, pos: [14, 0, 62], s: 2.2, name: "Hawking's Terminus" }
+    hawkings: { key: "hawkings", pos: [14, 0, 62], s: 1.6, name: "Hawking's Cluster" }
   };
   Object.values(B).forEach(b => {
     b.g = b.key ? planet(b.key) : blackHole(b.s);

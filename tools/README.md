@@ -26,6 +26,8 @@ checkout of `alexmouf-work/starcore` (default `../starcore`, or set `STARCORE_AS
 - `crop.py dump.json out.json [size] [focus|-] [float]` — cuts a diorama out of a `/wgdump`: the window with the most character, or the
   one centred on a block (`CROP_WINDOW=x,z` forces one).
 - `isolate.py`, `halve.py` — a Stellate planet out of a dump, and its visible back half for the cut-away.
+- `add_cluster.py slim key cube_planets.json [--shell #rrggbb] [--holes 0]` — puts a cluster from the mod's `planet_cube_layers.py planet` into
+  `planets.webp` and `journey.json` in place (Hawking's Cluster: `--shell "#eee6f8" --holes 0`), no full re-bake.
 - `probes/*.java` — read the game's own answers (planet traits, block tints, skies, cube nets, the galaxy, golden trees, Trippy kinds,
   coagulus piles, auroras, the home system, the arm beyond the galaxy's radius). Compile against `./gradlew classes printCP` with the build's JDK; call `Galaxy.shape(seed)` first, or traits
   come from the wrong galaxy. The seed is `scripts/checks/world_seed.py run/world`.

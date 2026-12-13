@@ -32,7 +32,7 @@ function blackHole(rad) {
 function buildSystem() {
   const sec = $("system"), secA = $("earth");
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 4000), camA = new THREE.PerspectiveCamera(40, 1, .1, 4000);
-  // the page's system sky, drawn here so Hawking's Terminus bends it: radial-gradient(ellipse 70% 60% at 72% 38%, #12215f, transparent 70%), #05060f
+  // the page's system sky, drawn into the scene: radial-gradient(ellipse 70% 60% at 72% 38%, #12215f, transparent 70%), #05060f
   scene.background = radialSky("#05060f", .72, .38, .7, .6, [[0, "#12215f"], [.7, "rgba(18,33,95,0)"]]);
   scene.add(new THREE.AmbientLight(0x6f86c9, .42));
   const sunLight = new THREE.PointLight(0xfff1dc, 1.35, 0); scene.add(sunLight);
@@ -48,7 +48,7 @@ function buildSystem() {
     end: { key: "end", pos: [-8, 0, -38], s: .9, name: "The End" },
     stellate: { key: "stellate", pos: [46, 0, -30], s: 1.4, name: "The Stellate Cluster" },
     hesperos: { key: "hesperos", pos: [-60, 0, 34], s: 2.4, name: "Hesperos" },
-    terminus: { key: null, pos: [14, 0, 62], s: 2.2, name: "Hawking's Terminus" }
+    hawkings: { key: "hawkings", pos: [14, 0, 62], s: 1.6, name: "Hawking's Cluster" }
   };
   Object.values(B).forEach(b => {
     b.g = b.key ? planet(b.key) : blackHole(b.s);

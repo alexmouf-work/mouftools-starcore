@@ -118,6 +118,13 @@ function planet(key) {
       mesh.scale.setScalar(m.half); mesh.position.set(...m.pos);
       const r = m.rot; mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().set(r[0][0], r[0][1], r[0][2], 0, r[1][0], r[1][1], r[1][2], 0, r[2][0], r[2][1], r[2][2], 0, 0, 0, 0, 1));
       mesh.userData.spin = (Math.random() - .5) * .5; body.add(mesh); pick.push(mesh);
+      // CubePlanetLook.cluster: a black-hole member is a black face in a hard rim of the cluster glow's colour (a back-faced shell a
+      // little larger than the cube, so only its silhouette shows), and every member sits in a soft glow of that colour
+      if (d.holes && d.holes.includes(i)) mesh.add(new THREE.Mesh(new THREE.BoxGeometry(2.16, 2.16, 2.16), new THREE.MeshBasicMaterial({ color: d.shell || "#fff", side: THREE.BackSide })));
+      if (d.shell) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: new THREE.Color(d.shell), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .6 }));
+        sp.scale.setScalar(m.half * 5.2); sp.position.set(...m.pos); sp.userData.spin = 0; body.add(sp);
+      }
     });
     body.scale.setScalar(2.3);
   } else { const mesh = new THREE.Mesh(netGeo(d.stem), PMAT); body.add(mesh); pick.push(mesh); }
